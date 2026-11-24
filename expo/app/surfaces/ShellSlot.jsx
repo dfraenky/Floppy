@@ -24,6 +24,7 @@ import { claimBack, getShellPageType, subscribeShellPageType, FloatingSearchCont
 const androidBack = { shown: false, claim: claimBack };
 import NativeShell from './NativeShell';
 import { horizontalContentPadding } from '../safeAreaSpacing.mjs';
+import { statusBarInset } from '../status-bar-inset';
 import { palette, radius, shellPalette } from '../theme';
 import { ScrollEdgeBlur } from '../../../frontend/ui/ScrollEdgeBlur';
 import { useEdgeColor } from '../data/useEdgeColor';
@@ -248,6 +249,10 @@ export default function ShellSlot({
     if (item?.href) onOpenHref?.(item.href, item);
   };
 
+  // The drawer is a modal drawn under the system bars; the root's top padding
+  // (StatusBar.currentHeight) is the reliable status bar height on Android.
+  const drawerInsets = { top: Math.max(insets.top, statusBarInset), bottom: insets.bottom };
+
   const navigationPadding = horizontalContentPadding(insets, 16);
   const adaptivePalette = Platform.OS === 'ios' && (pose.hasHinge || railEdge)
     ? { ...shellPalette, navRowHeight: 44, navContentPaddingTop: 25,
@@ -319,7 +324,7 @@ export default function ShellSlot({
     </NativeShell>;
   }
 
-  const shell = <Shell
+  const shellRow = <Shell
     open={open}
     onToggleMenu={() => setOpen(value => !value)}
     onCloseMenu={() => setOpen(false)}
@@ -331,9 +336,15 @@ export default function ShellSlot({
     search={search}
     labels={labels}
     palette={shellPalette}
+    insets={drawerInsets}
   >
     {sidebar}
   </Shell>;
+  // The web top bar pads its row by 1rem on each side; the shared Shell row has
+  // none, so the native bar adds it here. The menu button's 36px box centres a
+  // 22px glyph, so the left side is 7px short to line the glyph up with the
+  // page's 16px gutter.
+  const shell = <View style={{ paddingLeft: 9 + (insets.left || 0), paddingRight: 16 + (insets.right || 0) }}>{shellRow}</View>;
   if (!overlaySearch) return <ShellBackContext.Provider value={androidBack}>{shell}{content}</ShellBackContext.Provider>;
   // Android also lets detail artwork continue under search; other pages keep the reviewed shell.
   return <ShellBackContext.Provider value={androidBack}><View style={{ flex: 1 }} onLayout={event => setDetailViewport(event.nativeEvent.layout)}>

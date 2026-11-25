@@ -5213,6 +5213,26 @@
   },
   "legacy": {},
   "logic": {
+    "frontend/ui/cardTitleLines.js": {
+      "components": [
+        "CARD_TITLE_LINES"
+      ],
+      "register": "MEDIA-CARD",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Not used on web (the .web.js variant applies)."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Two-line titles; not run on iOS."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Two-line titles seen on a physical Android phone."
+        }
+      }
+    },
     "frontend/ui/useCreditAge.js": {
       "components": [
         "useCreditAge"
@@ -6950,6 +6970,50 @@
     }
   },
   "platform": {
+    "frontend/ui/cardTitleLines.native.js": {
+      "kind": "adapter",
+      "components": [
+        "CARD_TITLE_LINES"
+      ],
+      "register": "MEDIA-CARD",
+      "purpose": "Native media cards give the title two lines, since a phone poster is too narrow for one.",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Not used on web."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not run on iOS."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Two-line titles seen on a physical Android phone."
+        }
+      }
+    },
+    "frontend/ui/cardTitleLines.web.js": {
+      "kind": "adapter",
+      "components": [
+        "CARD_TITLE_LINES"
+      ],
+      "register": "MEDIA-CARD",
+      "purpose": "Web media cards keep one-line titles.",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Returns 1; no browser pass."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not used on iOS."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not used on Android."
+        }
+      }
+    },
     "frontend/ui/pollEnvironment.web.js": {
       "kind": "adapter",
       "components": [

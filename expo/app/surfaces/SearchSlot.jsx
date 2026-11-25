@@ -147,6 +147,8 @@ export default function SearchSlot({
         ...searchPalette,
         ...(floating ? { panel: barColor } : {}),
         ...(Platform.OS === 'ios' ? { focusStyle: { outlineColor: 'transparent' }, inputHeight: 44, searchTouchWidth: 44 } : {}),
+        // Material 3 search bar on Android: a 48 dp pill.
+        ...(Platform.OS === 'android' ? { inputHeight: 48, searchTouchWidth: 48, radius: 24 } : {}),
       }}
       backdrop={floating ? <FrostedSurface style={{ flex: 1 }} /> : null}
       onLoadSuggestions={loadSuggestions}

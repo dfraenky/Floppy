@@ -8,15 +8,15 @@
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "The Statistics PWA uses its in-flow top bar."
+          "evidence": "Pending runtime pass."
         },
         "ios": {
-          "status": "verified",
-          "evidence": "Expo Go on the iPhone Duo simulator captured Statistics at rest, under the frosted search while scrolling, and after returning to the top."
+          "status": "unverified",
+          "evidence": "Pending runtime pass."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Statistics uses the inline search bar on Android."
+          "evidence": "No Android runtime pass."
         }
       }
     },
@@ -28,15 +28,15 @@
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "The Statistics PWA uses its in-flow top bar."
+          "evidence": "Pending runtime pass."
         },
         "ios": {
-          "status": "verified",
-          "evidence": "Expo Go on the iPhone Duo simulator captured Statistics at rest, under the frosted search while scrolling, and after returning to the top."
+          "status": "unverified",
+          "evidence": "Pending runtime pass."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Statistics uses the inline search bar on Android."
+          "evidence": "Pending runtime pass."
         }
       }
     },
@@ -1248,12 +1248,24 @@
       }
     },
     "frontend/ui/StatisticsRankings.jsx": {
-      "components": ["StatisticsRankings", "StatisticsSectionHeading"],
+      "components": [
+        "StatisticsRankings",
+        "StatisticsSectionHeading"
+      ],
       "register": "STATISTICS",
       "verification": {
-        "web": { "status": "verified", "evidence": "Chromium at 1440 and 390 px verified side-by-side and stacked layout, both standard menus, contributing titles and navigation to media details." },
-        "ios": { "status": "verified", "evidence": "Expo Go on the iPhone Duo verified the stacked ranking sections, the Liquid Glass mode control and the partial native content drill-down with the sheet-owned rail." },
-        "android": { "status": "verified", "evidence": "Expo Go on Android API 35 verified the stacked ranking sections, standard mode control and the partial native content drill-down." }
+        "web": {
+          "status": "verified",
+          "evidence": "Chromium at 1440 and 390 px verified side-by-side and stacked layout, both standard menus, contributing titles and navigation to media details."
+        },
+        "ios": {
+          "status": "verified",
+          "evidence": "Expo Go on the iPhone Duo verified the stacked ranking sections, the Liquid Glass mode control and the partial native content drill-down with the sheet-owned rail."
+        },
+        "android": {
+          "status": "verified",
+          "evidence": "Expo Go on Android API 35 verified the stacked ranking sections, standard mode control and the partial native content drill-down."
+        }
       }
     },
     "frontend/ui/StatisticsSummary.jsx": {
@@ -4192,52 +4204,14 @@
           "evidence": "No Android runtime pass."
         }
       }
-    },
-    "frontend/ui/ScrollEdgeBlur.jsx": {
-      "components": [
-        "ScrollEdgeBlur"
-      ],
-      "register": "SHELL",
-      "verification": {
-        "web": {
-          "status": "unverified",
-          "evidence": "Pending runtime pass."
-        },
-        "ios": {
-          "status": "unverified",
-          "evidence": "Pending runtime pass."
-        },
-        "android": {
-          "status": "unverified",
-          "evidence": "No Android runtime pass."
-        }
-      }
-    },
-    "frontend/ui/FrostedSurface.jsx": {
-      "components": [
-        "FrostedSurface"
-      ],
-      "register": "SHELL",
-      "verification": {
-        "web": {
-          "status": "unverified",
-          "evidence": "Pending runtime pass."
-        },
-        "ios": {
-          "status": "unverified",
-          "evidence": "Pending runtime pass."
-        },
-        "android": {
-          "status": "unverified",
-          "evidence": "Pending runtime pass."
-        }
-      }
     }
   },
   "legacy": {},
   "logic": {
     "frontend/ui/statisticsHighlightScope.js": {
-      "components": ["statisticsHighlightScope"],
+      "components": [
+        "statisticsHighlightScope"
+      ],
       "register": "STATISTICS",
       "verification": {
         "web": {
@@ -4996,6 +4970,46 @@
           "evidence": "Not run."
         }
       }
+    },
+    "frontend/ui/cardTitleLines.js": {
+      "components": [
+        "CARD_TITLE_LINES"
+      ],
+      "register": "MEDIA-CARD",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Not used on web (the .web.js variant applies)."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Two-line titles; not run on iOS."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Two-line titles seen on a physical Android phone."
+        }
+      }
+    },
+    "frontend/discover/discoverLayout.js": {
+      "components": [
+        "DISCOVER_PHONE_LAYOUT"
+      ],
+      "register": "DISCOVER",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Not used on web (the .web.js variant applies)."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Phone layout; not run on iOS."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Rails and bottom Show More seen on a physical Android phone."
+        }
+      }
     }
   },
   "platform": {
@@ -5009,15 +5023,15 @@
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "The Statistics PWA uses its in-flow top bar."
+          "evidence": "Pending runtime pass."
         },
         "ios": {
-          "status": "verified",
-          "evidence": "Expo Go on the iPhone Duo simulator captured Statistics at rest, under the frosted search while scrolling, and after returning to the top."
+          "status": "unverified",
+          "evidence": "Pending runtime pass."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Statistics uses the inline search bar on Android."
+          "evidence": "No Android runtime pass."
         }
       }
     },
@@ -5031,15 +5045,15 @@
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "The Statistics PWA uses its in-flow top bar."
+          "evidence": "Pending runtime pass."
         },
         "ios": {
           "status": "unverified",
-          "evidence": "The iOS rail uses the native adapter."
+          "evidence": "Pending runtime pass."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Statistics uses the inline search bar on Android."
+          "evidence": "No Android runtime pass."
         }
       }
     },
@@ -5053,15 +5067,15 @@
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "The Statistics PWA uses its in-flow top bar."
+          "evidence": "Pending runtime pass."
         },
         "ios": {
-          "status": "verified",
-          "evidence": "Expo Go on the iPhone Duo simulator captured Statistics at rest, under the frosted search while scrolling, and after returning to the top."
+          "status": "unverified",
+          "evidence": "Pending runtime pass."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Statistics uses the inline search bar on Android."
+          "evidence": "Pending runtime pass."
         }
       }
     },
@@ -5075,15 +5089,15 @@
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "The Statistics PWA uses its in-flow top bar."
+          "evidence": "Pending runtime pass."
         },
         "ios": {
           "status": "unverified",
-          "evidence": "The iOS rail uses the native adapter."
+          "evidence": "Pending runtime pass."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Statistics uses the inline search bar on Android."
+          "evidence": "Pending runtime pass."
         }
       }
     },
@@ -6379,91 +6393,91 @@
         }
       }
     },
-    "frontend/ui/ScrollEdgeBlur.native.jsx": {
-      "kind": "presentation",
-      "register": "SHELL",
+    "frontend/ui/cardTitleLines.web.js": {
+      "kind": "adapter",
       "components": [
-        "ScrollEdgeBlur"
+        "CARD_TITLE_LINES"
       ],
-      "purpose": "Native gradient tint under the floating search bar, with stepped blur layers on iOS.",
+      "register": "MEDIA-CARD",
+      "purpose": "Web media cards keep one-line titles.",
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Returns 1; no browser pass."
         },
         "ios": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Not used on iOS."
         },
         "android": {
           "status": "unverified",
-          "evidence": "No Android runtime pass."
+          "evidence": "Not used on Android."
         }
       }
     },
-    "frontend/ui/ScrollEdgeBlur.web.jsx": {
-      "kind": "presentation",
-      "register": "SHELL",
+    "frontend/ui/cardTitleLines.native.js": {
+      "kind": "adapter",
       "components": [
-        "ScrollEdgeBlur"
+        "CARD_TITLE_LINES"
       ],
-      "purpose": "Masked backdrop-filter blur and tint under the floating search bar in Expo web.",
+      "register": "MEDIA-CARD",
+      "purpose": "Native media cards give the title two lines, since a phone poster is too narrow for one.",
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Not used on web."
         },
         "ios": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Not run on iOS."
         },
         "android": {
           "status": "unverified",
-          "evidence": "No Android runtime pass."
+          "evidence": "Two-line titles seen on a physical Android phone."
         }
       }
     },
-    "frontend/ui/FrostedSurface.native.jsx": {
-      "kind": "presentation",
-      "register": "SHELL",
+    "frontend/discover/discoverLayout.web.js": {
+      "kind": "adapter",
       "components": [
-        "FrostedSurface"
+        "DISCOVER_PHONE_LAYOUT"
       ],
-      "purpose": "Native frosted layer behind the floating search bar (iOS blur).",
+      "register": "DISCOVER",
+      "purpose": "Web Discover keeps its grid, toolbar and amber refresh notice.",
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Returns false; no browser pass."
         },
         "ios": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Not used on iOS."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Not used on Android."
         }
       }
     },
-    "frontend/ui/FrostedSurface.web.jsx": {
-      "kind": "presentation",
-      "register": "SHELL",
+    "frontend/discover/discoverLayout.native.js": {
+      "kind": "adapter",
       "components": [
-        "FrostedSurface"
+        "DISCOVER_PHONE_LAYOUT"
       ],
-      "purpose": "Browser frosted layer behind the floating search bar.",
+      "register": "DISCOVER",
+      "purpose": "Native Discover uses swipeable rails and a phone toolbar.",
       "verification": {
         "web": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Not used on web."
         },
         "ios": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Not run on iOS."
         },
         "android": {
           "status": "unverified",
-          "evidence": "Pending runtime pass."
+          "evidence": "Seen on a physical Android phone."
         }
       }
     }

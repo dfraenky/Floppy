@@ -134,6 +134,7 @@ import {
   storedScore,
 } from './detailActions.mjs';
 import { useLibraryChanges } from '../data/libraryChanges';
+import { confirmSaved } from '../components/saveFeedback';
 
 // The detail page's own controls on top of the server page payload: the track
 // dialog and check-in, tags, notes, lists, activity history, the progress card,
@@ -670,7 +671,11 @@ export function useDetailFeatures({ model, ready, dataReady, refresh, optimistic
   const submitTrack = useCallback(values => runTrackMutation(
     (target, formModel) => saveTrack(target, formModel, values, track.tracked),
     'The change could not be saved.',
-    () => { if (sameIdentity(track.identity, identity)) setTracking(current => applyTrackingStatus(current, values?.status)); },
+    () => {
+      confirmSaved();
+      // The saved status shows at once; the rest of the page reloads behind it.
+      if (sameIdentity(track.identity, identity)) setTracking(current => applyTrackingStatus(current, values?.status));
+    },
   ), [identity, runTrackMutation, track.identity, track.tracked]);
 
   // Saves the form as a new entry beside the one being edited, as the web's "Save as new entry" does.

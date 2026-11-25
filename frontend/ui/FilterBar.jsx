@@ -1,5 +1,7 @@
 import { Chip } from '../settings/Chip';
 import { Dialog } from './controls/Dialog';
+import { actionIcons } from './actionIcons';
+import { Icon } from './Icon';
 import { DropdownBackItem, DropdownField, DropdownHeading, DropdownItem, DropdownMenu, DropdownSeparator } from './DropdownMenu';
 import React, { useEffect, useMemo, useRef, useState, createContext, useContext } from 'react';
 import {
@@ -700,7 +702,7 @@ export function FilterBar({
           onPress={() => emit({ type: 'set', key: 'direction', value: filters.direction === 'asc' ? 'desc' : 'asc' })}
           hitSlop={chips ? 6 : undefined}
           style={({ pressed }) => [styles.sortArrow, chips && styles.chipArrow, pressed && styles.pressed]}>
-          <View style={filters.direction === 'asc' ? styles.caretUp : styles.caret} />
+          <Icon spec={filters.direction === 'asc' ? actionIcons.arrowUp : actionIcons.arrowDown} size={18} color={styles.caret.borderTopColor} />
         </Pressable>}
       </View> : <Trigger
         label={`${copy.sort}: ${optionLabel(options.sorts, filters.sort)} ${filters.direction === 'asc' ? copy.ascending : copy.descending}`}
@@ -1037,7 +1039,7 @@ function Trigger({ label, value, expanded, disabled, onPress, styles, plain = fa
     style={({ pressed }) => [styles.trigger, plain && styles.triggerPlain, chip && styles.chipBody, boxed && styles.chip,
       selected && styles.chipOn, expanded && !plain && styles.triggerOpen, pressed && styles.pressed]}>
     <Text numberOfLines={1} style={[styles.triggerText, plain && styles.triggerTextPlain, chip && styles.chipText]}>{selected ? `✓ ${value}` : value}</Text>
-    {plain ? (caret ? <View style={styles.caret} /> : null) : <Text style={styles.chevron}>▾</Text>}
+    {plain ? (caret ? <Icon spec={actionIcons.chevronDown} size={16} color={styles.caret.borderTopColor} /> : null) : <Icon spec={actionIcons.chevronDown} size={14} color={styles.chevron.color} />}
   </Pressable>;
 }
 
@@ -1077,7 +1079,7 @@ function FiltersSheet({ filters, options, copy, styles, palette, sections, onTog
           style={({ pressed }) => [styles.option, pressed && styles.pressed]}>
           <Text style={styles.optionText}>{section.label}</Text>
           <Text style={styles.optionValue}>{summary || section.idleLabel || copy.any}</Text>
-          <Text style={styles.chevron}>›</Text>
+          <Icon spec={actionIcons.chevronRight} size={16} color={styles.chevron.color} />
         </Pressable>;
       })}
     </View> : null}
@@ -1091,7 +1093,7 @@ function FiltersSheet({ filters, options, copy, styles, palette, sections, onTog
         style={({ pressed }) => [styles.option, pressed && styles.pressed]}>
         <Text style={styles.optionText}>{range.label}</Text>
         <Text style={styles.optionValue}>{rangeSummary(range, (filters.ranges || {})[range.key])}</Text>
-        <Text style={styles.chevron}>›</Text>
+        <Icon spec={actionIcons.chevronRight} size={16} color={styles.chevron.color} />
       </Pressable>)}
     </Section> : null}
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Text, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 import { SheetCloseButton } from './SheetCloseButton';
 import { SheetContainer, SheetHost, useNativeSheetClose } from './SheetHost';
 import { useSheetInsets } from './useSheetInsets';
@@ -18,11 +18,14 @@ function SheetDismissal({ onDismissed }) {
   return null;
 }
 
-// Android's native sheet offers half and full states rather than arbitrary detents.
+// Android's native sheet offers half and full states rather than arbitrary detents. A half-height
+// Material sheet cut forms such as Tracking off mid-row, so Android opens expanded (below the
+// status bar, rounded top corners, swipe down to close), as Material 3 does for task sheets.
+const DEFAULT_SNAP_POINTS = Platform.OS === 'android' ? ['full'] : ['half', 'full'];
 // children may be a function of { rail }: true when railItems sit in the system rail, so the
 // body can drop its own control for them.
 export function AdaptivePresentationSheet({ children, title, subtitle, onClose, titleColor = '#fff',
-  subtitleColor = titleColor, snapPoints = ['half', 'full'],
+  subtitleColor = titleColor, snapPoints = DEFAULT_SNAP_POINTS,
   railItems, railValue, onRailChange, onDismissed, hostNestedOverlays = true, ...props }) {
   const insets = useSheetInsets();
   const railEdge = useNativeSheetClose(insets);

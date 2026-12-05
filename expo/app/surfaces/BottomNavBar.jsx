@@ -54,7 +54,12 @@ export function BottomNavBar({ activeHref, onNavigate, palette, bottomInset = 0 
         accessibilityState={{ selected }} style={styles.item}
         android_ripple={{ color: 'rgba(127, 127, 127, 0.16)', borderless: true, radius: 36 }}
         onPress={() => onNavigate?.(item.key)}>
-        <View style={[styles.indicator, selected && { backgroundColor: palette.indicator || 'rgba(99, 102, 241, 0.28)' }]}>
+        <View style={styles.indicator}>
+          {/* Every item mounts its pill with the colour already set and only the opacity changes:
+              a background added after mount lost its rounded corners on Android and drew a square. */}
+          <View pointerEvents="none" style={[styles.pill, {
+            backgroundColor: palette.indicator || 'rgba(99, 102, 241, 0.28)', opacity: selected ? 1 : 0,
+          }]} />
           <Icon spec={ICONS[item.key]} size={22} color={selected ? (palette.accentText || palette.text) : palette.textMuted} />
         </View>
         <Text numberOfLines={1} style={[styles.label, { color, fontWeight: selected ? '700' : '500' }]}>{item.label}</Text>
@@ -67,6 +72,7 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10 },
   item: { flex: 1, alignItems: 'center', gap: 4, paddingBottom: 12 },
   // Material 3's active indicator: a 64 x 32 pill behind the selected icon.
-  indicator: { width: 64, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  indicator: { width: 64, height: 32, alignItems: 'center', justifyContent: 'center' },
+  pill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: 16 },
   label: { fontSize: 12, lineHeight: 16 },
 });

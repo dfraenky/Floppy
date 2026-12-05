@@ -1774,3 +1774,4 @@ MangaBaka scheduled imports (issue #1635, 2026-12-01): `provider_views.ACCOUNT_C
 feeds the shared connection card; `provider_ui._mangabaka_sources` and `provider_forms` (`mangabaka_import`)
 feed the shared `ProviderFileImportView` on web and Expo; `integrations.views` (`mangabaka_connect`,
 `mangabaka_disconnect`, `import_mangabaka`) handles the posts.
+- 2026-12-05 Android navigation bar indicator keeps its rounded corners: `expo/app/surfaces/BottomNavBar.jsx`.

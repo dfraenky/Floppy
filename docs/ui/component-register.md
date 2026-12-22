@@ -2177,3 +2177,4 @@ sections. Verified on web at desktop and phone width.
 `mountDetailSidebarCard.jsx` spaces its cards with a class (#2600): a card that
 renders nothing takes no gap, and with the carousel Studios starts level with the
 right column, as the server-rendered headings did.
+- Update 2026-12-05 (Android navigation bar indicator): every `BottomNavBar` item mounts its 64 x 32 pill with the colour set and switches only its opacity; a background added after mount lost the 16 dp corners on Android and drew a square on tabs selected after launch. Android: runtime. iOS and web: not affected (Expo-Android only).

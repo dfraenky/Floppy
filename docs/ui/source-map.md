@@ -2226,3 +2226,4 @@ sections. Verified on web at desktop and phone width.
 `mountDetailSidebarCard.jsx` spaces its cards with a class (#2600): a card that
 renders nothing takes no gap, and with the carousel Studios starts level with the
 right column, as the server-rendered headings did.
+- 2026-12-05 Android navigation bar indicator keeps its rounded corners: `expo/app/surfaces/BottomNavBar.jsx`.

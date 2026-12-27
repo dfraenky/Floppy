@@ -35,6 +35,8 @@ async function mount(t, playbackSession) {
     './app/data/authSession': { getActiveAuthSession: () => ({}), subscribeAuthSession: () => {} },
     './app/data/authTransport': { restoreAuthSession: async () => {} },
     './app/data/incomingLinks': incomingLinks,
+    './app/data/lastLibraryType': { loadLastLibraryType: async () => null, saveLastLibraryType() {} },
+    './app/data/localNetworkAccess': { ensureLocalNetworkAccess: async () => true },
     './app/data/playbackTransport': playbackTransport,
     './app/data/useNowPlayingSurface': { useNowPlayingSurface: () => app.surface },
     './app/iconRenderer': { installNativeIconRenderer() {} },

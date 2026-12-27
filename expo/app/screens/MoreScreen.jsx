@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '../components/Screen';
-import { CollectionGroup, CollectionRow } from '../../../frontend/ui/CollectionCopies';
+import { GroupedRow, RowGroup } from '../../../frontend/ui/GroupedRows';
 import { Title } from '../../../frontend/ui/Title';
 import { signOut } from '../data/authTransport';
 import { moreItemsFrom, useNavigationModel } from '../data/navigationModel';
@@ -31,7 +31,7 @@ export default function MoreScreen({ onOpenHref }) {
   const { model, error } = useNavigationModel();
   const [signOutError, setSignOutError] = useState('');
   const { explore, account } = moreItemsFrom(model);
-  const row = item => <CollectionRow key={item.key || item.href} icon={item.icon} label={item.label}
+  const row = item => <GroupedRow key={item.key || item.href} icon={item.icon} label={item.label}
     chevron palette={groupPalette} onPress={() => onOpenHref?.(item.href, item)} />;
   return <Screen chrome={false}>
     <View style={styles.page}>
@@ -39,15 +39,15 @@ export default function MoreScreen({ onOpenHref }) {
       {!model && !error ? <ActivityIndicator color={palette.accent} style={styles.loading} /> : null}
       {error ? <Text accessibilityRole="alert" style={[styles.error, { color: palette.danger }]}>
         {error.message || 'The menu could not be loaded.'}</Text> : null}
-      {explore.length ? <CollectionGroup title="Explore" palette={groupPalette}>{explore.map(row)}</CollectionGroup> : null}
-      <CollectionGroup title="Account" palette={groupPalette}>
+      {explore.length ? <RowGroup title="Explore" palette={groupPalette}>{explore.map(row)}</RowGroup> : null}
+      <RowGroup title="Account" palette={groupPalette}>
         {account.map(row)}
-        <CollectionRow icon={LOGOUT_ICON} tone="danger" label="Logout" palette={groupPalette}
+        <GroupedRow icon={LOGOUT_ICON} tone="danger" label="Logout" palette={groupPalette}
           onPress={() => {
             setSignOutError('');
             signOut().catch(cause => setSignOutError(cause?.message || 'Could not sign out. Try again.'));
           }} />
-      </CollectionGroup>
+      </RowGroup>
       {signOutError ? <Text accessibilityRole="alert" style={[styles.error, { color: palette.danger }]}>{signOutError}</Text> : null}
     </View>
   </Screen>;

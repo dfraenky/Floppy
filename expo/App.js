@@ -34,6 +34,7 @@ import { runClaimedBack } from './app/surfaces/shellContext';
 import NativeRoot from './app/surfaces/NativeRoot';
 import SystemToolbarMenu from './app/surfaces/SystemToolbarMenu';
 import { SystemMenuContext } from '../frontend/ui/FilterBar';
+import { ensureLocalNetworkAccess } from './app/data/localNetworkAccess';
 import { statusBarInset } from './app/status-bar-inset';
 import { palette } from './app/theme';
 
@@ -184,7 +185,9 @@ export default function App({ playbackSession }) {
   // same instead of showing a demo library that looks like real data.
   useEffect(() => {
     const unsubscribe = subscribeAuthSession(setSession);
-    restoreAuthSession().catch(() => {}).finally(() => setRestoring(false));
+    // Local network access comes first, or the first requests to a server at home hang.
+    ensureLocalNetworkAccess().catch(() => {})
+      .then(() => restoreAuthSession()).catch(() => {}).finally(() => setRestoring(false));
     return unsubscribe;
   }, []);
 

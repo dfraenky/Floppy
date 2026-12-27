@@ -2227,3 +2227,5 @@ sections. Verified on web at desktop and phone width.
 renders nothing takes no gap, and with the carousel Studios starts level with the
 right column, as the server-rendered headings did.
 - 2026-12-05 Android navigation bar indicator keeps its rounded corners: `expo/app/surfaces/BottomNavBar.jsx`.
+- 2026-12-27 More page rows use the shared grouped rows: `expo/app/screens/MoreScreen.jsx`.
+- 2026-12-27 Android 17 local network permission before the session restore: `expo/app/data/localNetworkAccess.native.js`, `expo/app/data/localNetworkAccess.web.js`, `expo/App.js`.

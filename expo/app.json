@@ -3,8 +3,8 @@
     "name": "Floppy",
     "slug": "floppy-expo",
     "scheme": "floppy-expo",
-    "version": "1.0.0",
-    "icon": "./assets/floppy-app-icon.png",
+    "version": "1.5.0",
+    "icon": "./assets/app-icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "app.floppy",
@@ -24,6 +24,7 @@
         "android.permission.VIBRATE"
       ],
       "package": "app.floppy.nativeproof",
+      "versionCode": 12,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon-foreground.png",
         "backgroundColor": "#1e1b4b"
@@ -54,7 +55,6 @@
       ],
       "expo-status-bar",
       "./plugins/withAndroidLocalBuild"
-    ],
-    "icon": "./assets/app-icon.png"
+    ]
   }
 }
